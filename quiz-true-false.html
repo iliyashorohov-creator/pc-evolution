@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<style>
+*{box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#0f172a;color:#fff;display:flex;justify-content:center;padding:15px;counter-reset:sc}
+.box{background:#1e293b;border-radius:12px;max-width:500px;width:100%;padding:20px;position:relative}
+input{position:absolute;opacity:0;width:0;height:0;pointer-events:none}
+input.ok:checked{counter-increment:sc}
+.q{display:none}
+#s1:checked~#q1,#s2:checked~#q2,#s3:checked~#q3,#s4:checked~#q4,#s5:checked~#q5,#s6:checked~#q6{display:block}
+.opt{display:block;padding:10px;margin:8px 0;background:#0f172a;border:2px solid #334155;border-radius:8px;cursor:pointer}
+#a1-2:checked~#q1 label[for="a1-2"],#a2-1:checked~#q2 label[for="a2-1"],#a3-2:checked~#q3 label[for="a3-2"],
+#a4-1:checked~#q4 label[for="a4-1"],#a5-2:checked~#q5 label[for="a5-2"]{border-color:#22c55e;color:#86efac}
+#a1-1:checked~#q1 label[for="a1-1"],#a2-2:checked~#q2 label[for="a2-2"],#a3-1:checked~#q3 label[for="a3-1"],
+#a4-2:checked~#q4 label[for="a4-2"],#a5-1:checked~#q5 label[for="a5-1"]{border-color:#ef4444;color:#fca5a5}
+.nav{display:flex;gap:8px;margin-top:12px}
+.skip,.next{flex:1;text-align:center;padding:10px;border-radius:8px;cursor:pointer;font-weight:bold}
+.skip{background:#334155}.next{display:none;background:#38bdf8;color:#0f172a}
+#a1-1:checked~#q1 .next,#a1-2:checked~#q1 .next,#a2-1:checked~#q2 .next,#a2-2:checked~#q2 .next,
+#a3-1:checked~#q3 .next,#a3-2:checked~#q3 .next,#a4-1:checked~#q4 .next,#a4-2:checked~#q4 .next,
+#a5-1:checked~#q5 .next,#a5-2:checked~#q5 .next{display:block}
+.res{font-size:32px;color:#38bdf8;font-weight:bold;margin:15px 0}.res::after{content:counter(sc) " из 5"}
+</style>
+</head>
+<body>
+<div class="box">
+<a href="index.html" style="display:inline-block; margin-bottom:15px; color:#38dbf8; text-decoration:none; font-size:14px;">&#127968; На главную</a>
+<input type="radio" name="st" id="s1" checked><input type="radio" name="st" id="s2"><input type="radio" name="st" id="s3">
+<input type="radio" name="st" id="s4"><input type="radio" name="st" id="s5"><input type="radio" name="st" id="s6">
+
+<input type="radio" name="a1" id="a1-1"><input type="radio" name="a1" id="a1-2" class="ok">
+<input type="radio" name="a2" id="a2-1" class="ok"><input type="radio" name="a2" id="a2-2">
+<input type="radio" name="a3" id="a3-1"><input type="radio" name="a3" id="a3-2" class="ok">
+<input type="radio" name="a4" id="a4-1" class="ok"><input type="radio" name="a4" id="a4-2">
+<input type="radio" name="a5" id="a5-1"><input type="radio" name="a5" id="a5-2" class="ok">
+
+<div class="q" id="q1"><h3>1/5. Пример ламповой ЭВМ 1945–1950-х?</h3>
+<label for="a1-1" class="opt">IBM System/360</label><label for="a1-2" class="opt">ENIAC</label>
+<div class="nav"><label for="s2" class="skip">Пропустить</label><label for="s2" class="next">Далее →</label></div></div>
+
+<div class="q" id="q2"><h3>2/5. Что заменило лампы в 1960-х?</h3>
+<label for="a2-1" class="opt">Транзисторы и интегральные схемы</label><label for="a2-2" class="opt">Микропроцессоры</label>
+<div class="nav"><label for="s3" class="skip">Пропустить</label><label for="s3" class="next">Далее →</label></div></div>
+
+<div class="q" id="q3"><h3>3/5. Вертикальный формат корпусов 1990-х?</h3>
+<label for="a3-1" class="opt">Desktop</label><label for="a3-2" class="opt">Tower (башня)</label>
+<div class="nav"><label for="s4" class="skip">Пропустить</label><label for="s4" class="next">Далее →</label></div></div>
+
+<div class="q" id="q4"><h3>4/5. Стандарт крепления неттопов к монитору?</h3>
+<label for="a4-1" class="opt">VESA</label><label for="a4-2" class="opt">ATX</label>
+<div class="nav"><label for="s5" class="skip">Пропустить</label><label for="s5" class="next">Далее →</label></div></div>
+
+<div class="q" id="q5"><h3>5/5. Вес первого портативного ПК Osborne 1?</h3>
+<label for="a5-1" class="opt">Около 1 кг</label><label for="a5-2" class="opt">Около 11 кг</label>
+<div class="nav"><label for="s6" class="skip">Пропустить</label><label for="s6" class="next">Результат →</label></div></div>
+
+<div class="q" id="q6" style="text-align:center"><h3>Результат:</h3><div class="res"></div>
+<label for="s1" class="next" style="display:block" onclick="document.querySelectorAll('input[name^=a]').forEach(i=>i.checked=false)">В начало</label></div>
+</div>
+</body>
+</html>

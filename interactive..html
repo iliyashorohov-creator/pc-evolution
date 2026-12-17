@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Тест строго по тексту (Без JS)</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Arial, sans-serif; }
+        body { background: #0f172a; color: #f8fafc; min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 1rem; }
+        .card { background: #1e293b; border: 1px solid #334155; border-radius: 16px; max-width: 680px; width: 100%; padding: 1.8rem; }
+        
+        /* Переключение слайдов вопросов без JS */
+        input[name="qstep"] { display: none; }
+        .q-slide { display: none; }
+        #s1:checked ~ #slide1, #s2:checked ~ #slide2, #s3:checked ~ #slide3,
+        #s4:checked ~ #slide4, #s5:checked ~ #slide5, #s6:checked ~ #slide6,
+        #s7:checked ~ #slide7, #s8:checked ~ #slide8, #s9:checked ~ #slide9,
+        #s10:checked ~ #slide10, #s11:checked ~ #slide11 { display: block; }
+
+        .top { display: flex; justify-content: space-between; margin-bottom: 1rem; font-size: 0.9rem; color: #94a3b8; }
+        .badge { background: rgba(56, 189, 248, 0.15); color: #38bdf8; padding: 0.25rem 0.7rem; border-radius: 12px; font-weight: 600; }
+        h2 { font-size: 1.2rem; margin-bottom: 1rem; line-height: 1.45; }
+
+        /* Подсказка */
+        details.hint { margin-bottom: 1.2rem; }
+        details.hint summary {
+            display: inline-block; padding: 0.4rem 0.8rem; border: 1px solid #f59e0b;
+            color: #f59e0b; border-radius: 8px; cursor: pointer; font-size: 0.85rem; list-style: none;
+        }
+        details.hint p {
+            margin-top: 0.6rem; padding: 0.7rem 1rem; background: rgba(245, 158, 11, 0.1);
+            border-left: 3px solid #f59e0b; color: #fcd34d; font-size: 0.9rem; border-radius: 0 8px 8px 0;
+        }
+
+        /* Варианты ответов через раскрывающиеся блоки */
+        details.opt { margin-bottom: 0.7rem; background: #0f172a; border: 1px solid #334155; border-radius: 10px; overflow: hidden; }
+        details.opt summary { padding: 0.9rem 1.1rem; cursor: pointer; list-style: none; font-size: 0.98rem; }
+        details.opt summary:hover { background: #263349; }
+        
+        details.opt.ok[open] { border-color: #22c55e; background: rgba(34, 197, 94, 0.12); }
+        details.opt.ok[open] summary { color: #86efac; font-weight: bold; }
+        details.opt.no[open] { border-color: #ef4444; background: rgba(239, 68, 68, 0.12); }
+        details.opt.no[open] summary { color: #fca5a5; }
+        
+        .ans-note { padding: 0 1.1rem 0.9rem; font-size: 0.9rem; color: #cbd5e1; }
+
+        .next-lbl {
+            display: block; text-align: center; margin-top: 1.4rem; padding: 0.9rem;
+            background: #38bdf8; color: #0f172a; font-weight: bold; border-radius: 10px; cursor: pointer;
+        }
+        .next-lbl:hover { opacity: 0.9; }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <input type="radio" name="qstep" id="s1" checked>
+    <input type="radio" name="qstep" id="s2">
+    <input type="radio" name="qstep" id="s3">
+    <input type="radio" name="qstep" id="s4">
+    <input type="radio" name="qstep" id="s5">
+    <input type="radio" name="qstep" id="s6">
+    <input type="radio" name="qstep" id="s7">
+    <input type="radio" name="qstep" id="s8">
+    <input type="radio" name="qstep" id="s9">
+    <input type="radio" name="qstep" id="s10">
+    <input type="radio" name="qstep" id="s11">
+
+    <!-- ВОПРОС 1 -->
+    <div class="q-slide" id="slide1">
+        <div class="top"><span class="badge">Первые ЭВМ (1945–1950-е)</span><span>Вопрос 1 из 10</span></div>
+        <h2>Какая машина упоминается в тексте как пример огромных ламповых ЭВМ 1945–1950-х годов?</h2>
+        <details class="hint"><summary>💡 Показать подсказку</summary><p>Её название пишется пятью заглавными латинскими буквами.</p></details>
+        <details class="opt ok"><summary>ENIAC</summary><div class="ans-note">✅ Верно! В тексте указано: «Огромные ламповые машины, такие как ENIAC (одна из первых вычислительных машин)».</div></details>
+        <details class="opt no"><summary>IBM System/360</summary><div class="ans-note">❌ Неверно. В тексте IBM System/360 относится к центральным ЭВМ 1960-х годов.</div></details>
+        <details class="opt no"><summary>IBM PC 5150</summary><div class="ans-note">❌ Неверно. Это первый десктоп 1981 года.</div></details>
+        <label for="s2" class="next-lbl">Следующий вопрос →</label>
+    </div>
+
+    <!-- ВОПРОС 2 -->
+    <div class="q-slide" id="slide2">
+        <div class="top"><span class="badge">Первые ЭВМ (1945–1950-е)</span><span>Вопрос 2 из 10</span></div>
+        <h2>На чём записывали задачи для первых ламповых ЭВМ в 1945–1950-х годах?</h2>
+        <details class="hint"><summary>💡 Показать подсказку</summary><p>Вспомните носители с отверстиями.</p></details>
+        <details class="opt no"><summary>На магнитных лентах</summary><div class="ans-note">❌ Неверно. Магнитные ленты в тексте относятся к 1960-м годам.</div></details>
+        <details class="opt ok"><summary>На специальных бумажных карточках с отверстиями</summary><div class="ans-note">✅ Верно! В тексте сказано: «Задачи на них записывали на специальных бумажных карточках с отверстиями».</div></details>
+        <details class="opt no"><summary>С помощью дисплея и клавиатуры</summary><div class="ans-note">❌ Неверно. По тексту они появились в 1970-х годах.</div></details>
+        <label for="s3" class="next-lbl">Следующий вопрос →</label>
+    </div>
+
+    <!-- ВОПРОС 3 -->
+    <div class="q-slide" id="slide3">
+        <div class="top"><span class="badge">Первые ЭВМ (1945–1950-е)</span><span>Вопрос 3 из 10</span></div>
+        <h2>Какое энергопотребление первых ЭВМ указано в вашем тексте?</h2>
+        <details class="hint"><summary>💡 Показать подсказку</summary><p>В тексте приведена цифра в ваттах (Вт).</p></details>
+        <details class="opt ok"><summary>Около 150-170 Вт</summary><div class="ans-note">✅ Верно! В тексте написано: «тратили около 150-170Вт электроэнергии и сильно грелись».</div></details>
+        <details class="opt no"><summary>10-30 кВт</summary><div class="ans-note">❌ Неверно. До 10–30 кВт расход упал в 1960-х годах.</div></details>
+        <details class="opt no"><summary>1-3 кВт</summary><div class="ans-note">❌ Неверно. До 1–3 кВт расход снизился в 1970-х годах.</div></details>
+        <label for="s4" class="next-lbl">Следующий вопрос →</label>
+    </div>
+
+    <!-- ВОПРОС 4 -->
+    <div class="q-slide" id="slide4">
+        <div class="top"><span class="badge">Центральные ЭВМ (1960-е)</span><span>Вопрос 4 из 10</span></div>
+        <h2>Что пришло на смену хрупким вакуумным лампам в 1960-х годах?</h2>
+        <details class="hint"><summary>💡 Показать подсказку</summary><p>В тексте названы два элемента, уменьшившие компьютеры до нескольких шкафов.</p></details>
+        <details class="opt no"><summary>Микропроцессоры и мини-ЭВМ</summary><div class="ans-note">❌ Неверно. Они появились в 1970-х годах.</div></details>
+        <details class="opt ok"><summary>Транзисторы и интегральные схемы</summary><div class="ans-note">✅ Верно! В тексте: «На смену хрупким вакуумным лампам пришли транзисторы и интегральные схемы».</div></details>
+        <details class="opt no"><summary>Дисплеи с клавиатурой</summary><div class="ans-note">❌ Неверно. Они относятся к 1970-м годам.</div></details>
+        <label for="s5" class="next-lbl">Следующий вопрос →</label>
+    </div>
+
+    <!-- ВОПРОС 5 -->
+    <div class="q-slide" id="slide5">
+        <div class="top"><span class="badge">Центральные ЭВМ (1960-е)</span><span>Вопрос 5 из 10</span></div>
+        <h2>Где начали массово использоваться компьютеры в 1960-х годах?</h2>
+        <details class="hint"><summary>💡 Показать подсказку</summary><p>В тексте указаны два типа учреждений.</p></details>
+        <details class="opt no"><summary>В небольших офисах и лабораториях</summary><div class="ans-note">❌ Неверно. Туда их начали ставить в 1970-х годах.</div></details>
+        <details class="opt ok"><summary>В институтах и банках</summary><div class="ans-note">✅ Верно! По тексту компьютеры 1960-х «начали массово использоваться в институтах и банках».</div></details>
+        <details class="opt no"><summary>Дома на рабочих столах</summary><div class="ans-note">❌ Неверно. Настольные ПК относятся к 1980-м годам.</div></details>
+        <label for="s6" class="next-lbl">Следующий вопрос →</label>
+    </div>
+
+    <!-- ВОПРОС 6 -->
+    <div class="q-slide" id="slide6">
+        <div class="top"><span class="badge">Центральные ЭВМ (1960-е)</span><span>Вопрос 6 из 10</span></div>
+        <h2>До какого значения упал расход электроэнергии ЭВМ в 1960-х годах?</h2>
+        <details class="hint"><summary>💡 Показать подсказку</summary><p>Значение указано в киловаттах (кВт).</p></details>
+        <details class="opt ok"><summary>До 10-30 кВт</summary><div class="ans-note">✅ Верно! «Расход электроэнергии упал до 10-30 кВт, а данные начали записывать на магнитные ленты».</div></details>
+        <details class="opt no"><summary>До 1-3 кВт</summary><div class="ans-note">❌ Неверно. Это показатель 1970-х годов.</div></details>
+        <details class="opt no"><summary>До 150-170 Вт</summary><div class="ans-note">❌ Неверно. Это показатель первых ЭВМ 1945–1950-х.</div></details>
+        <label for="s7" class="next-lbl">Следующий вопрос →</label>
+    </div>
+
+    <!-- ВОПРОС 7 -->
+    <div class="q-slide" id="slide7">
+        <div class="top"><span class="badge">Малая ЭВМ (1970-е)</span><span>Вопрос 7 из 10</span></div>
+        <h2>До каких размеров уменьшились компьютеры в 1970-х годах?</h2>
+        <details class="hint"><summary>💡 Показать подсказку</summary><p>В тексте приведено сравнение со стойками.</p></details>
