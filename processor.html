@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Эволюция компьютерных процессоров</title>
+  <style>
+    /* Базовые настройки страницы */
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background-color: #fbf3d5;
+      color: #222222;
+      line-height: 1.6;
+      margin: 0;
+      padding: 40px 20px;
+    }
+
+    /* Основной контейнер по центру экрана */
+    .container {
+      max-width: 850px;
+      margin: 0 auto;
+    }
+
+    /* Заголовок страницы */
+    header {
+      text-align: center;
+      margin-bottom: 40px;
+      padding-bottom: 20px;
+      border-bottom: 2px solid #d0d7de;
+    }
+
+    header h1 {
+      font-size: 28px;
+      color: #1a365d;
+      margin: 0 0 10px 0;
+    }
+
+    header p {
+      font-size: 16px;
+      color: #57606a;
+      margin: 0;
+    }
+
+    /* Карточка одного этапа развития */
+    .card {
+      background-color: #ffffff;
+      border: 1px solid #d0d7de;
+      border-radius: 8px;
+      padding: 25px;
+      margin-bottom: 30px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+    }
+
+    .year-label {
+      display: inline-block;
+      background-color: #1a365d;
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: bold;
+      padding: 4px 12px;
+      border-radius: 4px;
+      margin-bottom: 12px;
+    }
+
+    .card h2 {
+      font-size: 22px;
+      color: #1f2328;
+      margin: 0 0 15px 0;
+    }
+
+    /* Оформление блока с фотографией */
+    .photo-block {
+      margin: 0 0 18px 0;
+      background-color: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 6px;
+      padding: 10px;
+      text-align: center;
+    }
+
+    .photo-block img {
+      max-width: 100%;
+      height: 240px;
+      object-fit: contain;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .photo-block figcaption {
+      font-size: 13px;
+      color: #64748b;
+      margin-top: 8px;
+    }
+
+    /* Таблица технических характеристик */
+    .specs-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 15px;
+      font-size: 14px;
+    }
+
+    .specs-table td {
+      padding: 8px 12px;
+      border: 1px solid #e2e8f0;
+    }
+
+    .specs-table td:first-child {
+      font-weight: bold;
+      background-color: #f8fafc;
+      width: 35%;
+      color: #334155;
+    }
+
+    footer {
+      text-align: center;
+      font-size: 14px;
+      color: #64748b;
+      margin-top: 40px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    
+    <header>
+      <a href="index.html" style="display: inline-block; background: #1682b8; color: white; padding: 8px 16px; border-radius: 6px; text-decoration: none; margin-bottom: 15px;">&#127968; На главную</a>
+      <h1>Эволюция компьютерных процессоров</h1>
+      <p>Основные этапы развития микропроцессорной техники с 1971 года по настоящее время</p>
+    </header>
+
+    <main>
+
+      <!-- ЭТАП 1 -->
+      <section class="card">
+        <span class="year-label">1971 год</span>
+        <h2>Intel 4004 — первый серийный микропроцессор</h2>
+
+        <!-- НАЧАЛО БЛОКА ВСТАВКИ ИЗОБРАЖЕНИЯ -->
+        <figure class="photo-block">
+          <!-- В атрибуте src укажите путь к вашему файлу изображения -->
+          <img src="intel4004.jpg" 
+               alt="Внешний вид процессора Intel 4004"
+               onerror="this.src='https://placehold.co'">
+          <figcaption>Рисунок 1. Микропроцессор Intel 4004.</figcaption>
+        </figure>
+        <!-- КОНЕЦ БЛОКА ВСТАВКИ ИЗОБРАЖЕНИЯ -->
+
+        <p>Первый в мире коммерчески доступный однокристальный микропроцессор. Изначально был разработан для выполнения арифметических операций в настольных калькуляторах.</p>
+
+        <table class="specs-table">
+          <tr>
+            <td>Разрядность</td>
+            <td>4 бита</td>
+          </tr>
+          <tr>
+            <td>Количество транзисторов</td>
+            <td>2 300 (техпроцесс 10 мкм)</td>
+          </tr>
+          <tr>
+            <td>Тактовая частота</td>
+            <td>740 кГц</td>
+          </tr>
+        </table>
+      </section>
+
+      <!-- ЭТАП 2 -->
+      <section class="card">
+        <span class="year-label">1978 год</span>
+        <h2>Intel 8086 — основа архитектуры x86</h2>
+
+        <!-- БЛОК ВСТАВКИ ИЗОБРАЖЕНИЯ -->
+        <figure class="photo-block">
+          <img src="intel8086.jpg" 
+               alt="Внешний вид процессора Intel 8086"
+               onerror="this.src='https://placehold.co'">
+          <figcaption>Рисунок 2. 16-разрядный процессор Intel 8086.</figcaption>
+        </figure>
+
+        <p>Процессор заложил основу набора команд x86, совместимость с которым сохраняется в современных персональных компьютерах и серверах.</p>
+
+        <table class="specs-table">
+          <tr>
+            <td>Разрядность</td>
+            <td>16 бит</td>
+          </tr>
+          <tr>
+            <td>Количество транзисторов</td>
+            <td>29 000 (техпроцесс 3 мкм)</td>
+          </tr>
+          <tr>
+            <td>Тактовая частота</td>
+            <td>5–10 МГц</td>
+          </tr>
+        </table>
+      </section>
+
+      <!-- ЭТАП 3 -->
+      <section class="card">
+        <span class="year-label">1993 год</span>
+        <h2>Intel Pentium — переход к суперскалярной архитектуре</h2>
+
+        <!-- БЛОК ВСТАВКИ ИЗОБРАЖЕНИЯ -->
+        <figure class="photo-block">
+          <img src="intel.pentium.jpg" 
+               alt="Внешний вид процессора Intel Pentium"
+               onerror="this.src='https://placehold.co'">
+          <figcaption>Рисунок 3. Процессор первого поколения Intel Pentium.</figcaption>
+        </figure>
+
+        <p>Первая массовая модель с двумя вычислительными конвейерами, позволившая выполнять две команды за один такт и ускорившая работу с графикой и мультимедиа.</p>
+
+        <table class="specs-table">
+          <tr>
+            <td>Разрядность</td>
+            <td>32 бита</td>
+          </tr>
+          <tr>
+            <td>Количество транзисторов</td>
+            <td>3,1 млн (техпроцесс 800 нм)</td>
+          </tr>
+          <tr>
+            <td>Тактовая частота</td>
+            <td>60–300 МГц</td>
+          </tr>
+        </table>
+      </section>
+
+      <!-- ЭТАП 4 -->
+      <section class="card">
+        <span class="year-label">2003–2006 годы</span>
+        <h2>Переход на 64-битные вычисления и многоядерность</h2>
+
+        <!-- БЛОК ВСТАВКИ ИЗОБРАЖЕНИЯ -->
+        <figure class="photo-block">
+          <img src="athlon64x2.jpg" 
+               alt="Внешний вид двухъядерного процессора"
+               onerror="this.src='https://placehold.co'">
+          <figcaption>Рисунок 4. Двухъядерный процессор с теплораспределительной крышкой.</figcaption>
+        </figure>
+
+        <p>Из-за физических ограничений роста тактовой частоты и тепловыделения производители начали размещать несколько вычислительных ядер на одном кристалле и увеличили объём адресуемой памяти.</p>
+
+        <table class="specs-table">
+          <tr>
+            <td>Разрядность</td>
+            <td>64 бита</td>
+          </tr>
+          <tr>
+            <td>Количество транзисторов</td>
+            <td>150–290 млн (техпроцесс 65–90 нм)</td>
+          </tr>
+          <tr>
+            <td>Количество ядер</td>
+            <td>2 физических ядра</td>
+          </tr>
+        </table>
+      </section>
+
+      <!-- ЭТАП 5 -->
+      <section class="card">
+        <span class="year-label">2020-е годы</span>
+        <h2>Современные гибридные процессоры и системы на кристалле</h2>
+
+        <!-- БЛОК ВСТАВКИ ИЗОБРАЖЕНИЯ -->
+        <figure class="photo-block">
+        <div style="display : flex;justify-content: center; gap: 20px; flex-wrap:wrap;">
+          <img src="12100.jpg" alt="Процессор intel Core I3-12100F" style="max-width: 260px; height: auto;">
+          <img src="9950x3d.png" alt="Процессор AMD Ryzen 9 9950X3D" style="max-width: 260px; height: auto;">
+         </div>
+          <figcaption>Рисунок 5. Современные процессоры intel Core i3 и AMD Ryzen 9.</figcaption>
+        </figure>
+
+        <p>Современные процессоры объединяют высокопроизводительные и энергоэффективные ядра, встроенную графику, контроллеры памяти и специализированные нейронные блоки для задач искусственного интеллекта.</p>
+
+        <table class="specs-table">
+          <tr>
+            <td>Техпроцесс</td>
+            <td>3–5 нм</td>
+          </tr>
+          <tr>
+            <td>Количество транзисторов</td>
+            <td>От 20 до 100+ млрд</td>
+          </tr>
+          <tr>
+            <td>Ключевые особенности</td>
+            <td>Многокристальная компоновка, нейронные ускорители (NPU)</td>
+          </tr>
+        </table>
+      </section>
+
+    </main>
+
+    <footer>
+      <p>Справочный материал по истории вычислительной техники</p>
+    </footer>
+
+  </div>
+
+</body>
+</html>
